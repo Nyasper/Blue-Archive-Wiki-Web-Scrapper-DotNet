@@ -14,6 +14,18 @@ public class Verifier(IDataVerifier<Student> dataVerifier, IStudentFileVerifier 
 			
 			return verifiedDatabase;
 		}
+		catch (HttpRequestException e)
+		{
+			Console.WriteLine(Environment.NewLine + "⚠️ Could not reach the wiki to check for updates. Continuing with local data only.");
+			Console.WriteLine("Network error: " + e.Message);
+			return [];
+		}
+		catch (OperationCanceledException e)
+		{
+			Console.WriteLine(Environment.NewLine + "⚠️ The wiki did not respond in time. Skipping update check. Continuing with local data only.");
+			Console.WriteLine("Timeout: " + e.Message);
+			return [];
+		}
 		catch (Exception e)
 		{
 			Console.WriteLine("Error trying to verify Database: " + e.Message);

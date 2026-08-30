@@ -50,13 +50,18 @@ public class CharaDetailsScanner(IHtmlHandler htmlHandler) : ICharaDetailsScanne
 	}
 	public async Task<StudentDetailsItem[]> ScanStudentDetails(IEnumerable<StudentListItem> students)
 	{
+		StudentListItem[] studentsArray = students.ToArray();
 		var results = new ConcurrentBag<StudentDetailsItem>();
-		await Parallel.ForEachAsync(students,
+		int completed = 0;
+
+		await Parallel.ForEachAsync(studentsArray,
 			new ParallelOptions { MaxDegreeOfParallelism = 4 },
 			async (student, _) =>
 			{
 				StudentDetailsItem item = await ScanStudentDetails(student.CharaName);
 				results.Add(item);
+				int done = Interlocked.Increment(ref completed);
+				Console.WriteLine($"Scanning student details ({done}/{studentsArray.Length}): {student.CharaName}");
 			});
 		return results.ToArray();
 	}
