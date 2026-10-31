@@ -1,4 +1,4 @@
-﻿namespace Scanner.Utils;
+namespace Scanner.Utils;
 
 public static class Constants
 {
@@ -6,11 +6,9 @@ public static class Constants
 	public const string BaseUrl = Domain + "/wiki/";
 	public const string CharaListPageUrl = BaseUrl + "Characters";
 
-
 	public static class DefaultCharaListStudentFields
 	{
 		public static readonly string CharaName = "no_charaName_found";
-		public static readonly int? Age = null;
 		public static readonly string School = "no_school_found";
 		public static readonly string SkinSet = "no_skinSet_found";
 		public static readonly string ReleaseDate = "no_releaseDate_found";

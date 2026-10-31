@@ -3,15 +3,9 @@ using System.Threading.Tasks;
 namespace Main.FileHandler.FileGenerator;
 
 using System.Text.Json;
-
-using Repository;
-
 using Scanner.Model;
-
 using Retry = Scanner.Utils.Retry;
-
 using Utils;
-
 
 public class FileGenerator : IFileGenerator<Student>
 {

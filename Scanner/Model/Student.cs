@@ -22,21 +22,23 @@ public record class Student
 	public required string SmallImageUrl { get; init; }
 	public required string AudioUrl { get; init; }
 
-	public DateTime CreatedAt { get; init; } = DateTime.Now;
+	public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
 	public override string ToString()
 	{
 		var nl = Environment.NewLine;
-		const string separetor = "-----------------------------------------------------------------------------------------------------------------";
-		string[] valuesToPrintConstants = ["CharaName", "School", "Age", "ReleaseDate", "SkinSet", "PageUrl", "ImageProfileUrl", "ImageFullUrl", "AudioUrl", "CreatedAt"];
+		const string separator = "-----------------------------------------------------------------------------------------------------------------";
 
-		string result = nl + separetor;
-		PropertyInfo[] properties = GetType().GetProperties();
-		var propertiesToPrint = properties.Where(p => valuesToPrintConstants.Contains(p.Name)).ToArray();
-		foreach (var property in propertiesToPrint)
-		{
-			result += $"{nl}{property.Name}: {property.GetValue(this) ?? "null"}";
-		}
-		result += nl + separetor;
-		return result;
+		return $"{nl}{separator}{nl}" +
+		       $"CharaName: {CharaName}{nl}" +
+		       $"School: {School}{nl}" +
+		       $"Age: {Age?.ToString() ?? "null"}{nl}" +
+		       $"ReleaseDate: {ReleaseDate}{nl}" +
+		       $"SkinSet: {SkinSet}{nl}" +
+		       $"PageUrl: {PageUrl}{nl}" +
+		       $"ImageProfileUrl: {ImageProfileUrl}{nl}" +
+		       $"ImageFullUrl: {ImageFullUrl}{nl}" +
+		       $"AudioUrl: {AudioUrl}{nl}" +
+		       $"CreatedAt: {CreatedAt}{nl}" +
+		       $"{separator}";
 	}
 }

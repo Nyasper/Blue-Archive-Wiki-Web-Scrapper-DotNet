@@ -64,12 +64,19 @@ public class CharaListScanner(IHtmlHandler htmlHandler) : ICharaListScanner
 	}
 	static private string GetSchool(string schoolParam)
 	{
-		if (ExcludeSchools.Contains(schoolParam, StringComparer.OrdinalIgnoreCase))
+		string decodedSchool = System.Net.WebUtility.HtmlDecode(schoolParam).Trim().ToLower();
+
+		if (ExcludeSchools.Contains(decodedSchool, StringComparer.OrdinalIgnoreCase))
 		{
 			return "other";
 		}
-		
-		return schoolParam.ToLower();
+
+		if (decodedSchool is "red winter" or "red_winter")
+		{
+			return "red_winter";
+		}
+
+		return decodedSchool;
 	}
 	static private string GetSkinSet(string charaName)
 	{

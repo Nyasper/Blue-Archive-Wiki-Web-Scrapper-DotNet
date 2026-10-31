@@ -1,4 +1,4 @@
-﻿namespace Testing;
+namespace Testing;
 
 using Scanner.Model;
 
@@ -21,7 +21,7 @@ internal static class Constants
 		Designer = "ポップキュン_(POPQN)",
 		Illustrator = "ポップキュン_(POPQN)",
 		Voice = "Matsunaga_Akane",
-		ReleaseDate = "2023/12/06",
+		ReleaseDate = "2023-12-06",
 		SkinSet = "swimsuit",
 		PageUrl = "https://bluearchive.wiki/wiki/Eimi_(Swimsuit)",
 		ImageProfileUrl = "https://static.wikitide.net/bluearchivewiki/thumb/c/ce/Eimi_%28Swimsuit%29.png/266px-Eimi_%28Swimsuit%29.png",

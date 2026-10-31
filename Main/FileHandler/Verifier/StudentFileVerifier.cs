@@ -1,16 +1,12 @@
-using Main.Repository;
-
 namespace Main.FileHandler.Verifier;
 
-using System.Collections.Concurrent;
 using Scanner.Model;
-using Utils;
 
 public class StudentFileVerifier : IStudentFileVerifier
 {
 	public StudentFileVerification VerifyStudentLocalFiles(Student student)
 	{
-		string outputDirectory = Path.Join(Constants.MediaPath, student.School, student.CharaName);
+		string outputDirectory = Path.Join(Utils.Constants.MediaPath, student.School, student.CharaName);
 		string profileImageDirectory = outputDirectory + ".png";
 		string fullImageDirectory = outputDirectory + "_full.png";
 		string smallImageDirectory = outputDirectory + "_small.png";
@@ -28,20 +24,19 @@ public class StudentFileVerifier : IStudentFileVerifier
 	}
 	public StudentFileVerification[] VerifyStudentLocalFiles(Student[] students)
 	{
-		ConcurrentBag<StudentFileVerification> studentsWithoutFiles = []; //ConcurrentBag<> = List<> but for Parallelism.
+		List<StudentFileVerification> studentsWithoutFiles = [];
 
-		Parallel.ForEach(students, student =>
+		foreach (var student in students)
 		{
 			StudentFileVerification result = VerifyStudentLocalFiles(student);
 			if (!result.HasProfileImage || !result.HasFullImage || !result.HasSmallImage || !result.HasAudio)
 			{
 				studentsWithoutFiles.Add(result);
-				Notifier.LogMissingFiles(result);
+				Utils.Notifier.LogMissingFiles(result);
 			}
-			;
-		});
+		}
 
-		return studentsWithoutFiles.ToArray();
+		return studentsWithoutFiles.OrderBy(s => s.CharaName).ToArray();
 	}
 	private static bool FileExists(string filePath)
 	{

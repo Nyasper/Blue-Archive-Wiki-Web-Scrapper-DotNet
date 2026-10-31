@@ -46,6 +46,14 @@ public sealed class ScannersTest
 
 		Console.WriteLine($"Students in DB: {studentsOnDb.Length}\nstudents in page: {studentsOnPage.Length}");
 		studentsOnPage.Should().BeAssignableTo<IEnumerable<StudentListItem>>("Should return CharaListItem Collection");
+
+		var anna = studentsOnPage.FirstOrDefault(s => s.CharaName == "Anna");
+		anna.Should().NotBeNull();
+		anna!.School.Should().Be("red_winter");
+
+		var cherino = studentsOnPage.FirstOrDefault(s => s.CharaName == "Cherino");
+		cherino.Should().NotBeNull();
+		cherino!.School.Should().Be("red_winter");
 	}
 
 	[Fact]

@@ -8,26 +8,25 @@ using Scanner.CharaDetails;
 using Scanner.Utils;
 using Scanner.Configuration;
 
-
 public class GettersTest
 {
-	private HtmlDocument? _html;
-	private HttpClient _httpClient;
-	private readonly IHtmlHandler _htmlHandler;
-	
-	public GettersTest()
+	private static HtmlDocument? _html;
+	private static readonly HttpClient HttpClientInstance = CreateHttpClient();
+	private static readonly IHtmlHandler HtmlHandlerInstance = new HtmlHandler();
+
+	private static HttpClient CreateHttpClient()
 	{
-		_htmlHandler = new HtmlHandler();
-		_httpClient = new HttpClient();
-		_httpClient.DefaultRequestHeaders.Add("User-Agent",
+		var client = new HttpClient();
+		client.DefaultRequestHeaders.Add("User-Agent",
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (HTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 Edg/126.0.0.0");
+		return client;
 	}
 	
-	private async Task<HtmlDocument> GetHtml()
+	private static async Task<HtmlDocument> GetHtml()
 	{
-		return _html ??= await _htmlHandler.ScanHtml(Scanner.Utils.Constants.BaseUrl + Constants.StudentToScan.CharaName);
+		return _html ??= await HtmlHandlerInstance.ScanHtml(Scanner.Utils.Constants.BaseUrl + Constants.StudentToScan.CharaName);
 	}
-	private async Task<DetailsGetter> GetGetter() => new(await GetHtml(), Constants.StudentToScan.CharaName);
+	private static async Task<DetailsGetter> GetGetter() => new(await GetHtml(), Constants.StudentToScan.CharaName, HtmlHandlerInstance);
 	
 
 	[Fact]
@@ -142,7 +141,7 @@ public class GettersTest
 		imageProfileUrl.Should().EndWith(".png");
 		
 		var request = new HttpRequestMessage(HttpMethod.Head, imageProfileUrl);
-		var response = await _httpClient.SendAsync(request, TestContext.Current.CancellationToken);
+		var response = await HttpClientInstance.SendAsync(request, TestContext.Current.CancellationToken);
 		response.IsSuccessStatusCode.Should().BeTrue($"Invalid URL: {response.StatusCode}");
 		
 		string contentType = response.Content.Headers.ContentType?.MediaType ?? string.Empty; 
@@ -162,7 +161,7 @@ public class GettersTest
 		imageFullUrl.Should().EndWith(".png");
 		
 		var request = new HttpRequestMessage(HttpMethod.Head, imageFullUrl);
-		var response = await _httpClient.SendAsync(request, TestContext.Current.CancellationToken);
+		var response = await HttpClientInstance.SendAsync(request, TestContext.Current.CancellationToken);
 		response.IsSuccessStatusCode.Should().BeTrue($"Invalid URL: {response.StatusCode}");
 		
 		string contentType = response.Content.Headers.ContentType?.MediaType ?? string.Empty; 
@@ -184,7 +183,7 @@ public class GettersTest
 		
 
 		var request = new HttpRequestMessage(HttpMethod.Head, audioUrl);
-		var response = await _httpClient.SendAsync(request, TestContext.Current.CancellationToken);
+		var response = await HttpClientInstance.SendAsync(request, TestContext.Current.CancellationToken);
 		response.IsSuccessStatusCode.Should().BeTrue($"Invalid URL Status: {response.StatusCode}");
 		
 		var contentType = response.Content.Headers.ContentType?.MediaType ?? string.Empty;

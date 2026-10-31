@@ -1,12 +1,9 @@
-﻿namespace Main.FileHandler.Verifier;
+namespace Main.FileHandler.Verifier;
 
-using Repository;
 using Extensions;
-
 using Scanner.CharaDetails;
 using Scanner.CharaList;
 using Scanner.Model;
-
 
 public class DataVerifier(
 	ICharaListScanner charaListScanner,
@@ -25,5 +22,4 @@ public class DataVerifier(
 		
 		return studentsScanned;
 	}
-	
 }

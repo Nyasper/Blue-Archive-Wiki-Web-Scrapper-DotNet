@@ -1,5 +1,3 @@
-﻿using Main.Repository;
-
 using Scanner.Model;
 
 namespace Main.FileHandler.Verifier;

@@ -1,6 +1,4 @@
-﻿using System.Threading.Tasks;
-
-using Scanner.Model;
+using System.Threading.Tasks;
 
 namespace Main.FileHandler.Updater;
 

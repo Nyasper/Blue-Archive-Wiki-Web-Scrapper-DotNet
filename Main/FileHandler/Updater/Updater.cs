@@ -31,7 +31,7 @@ public class Updater(
 		}
 		else
 		{
-			Notifier.MessageTaskCompleted("Nothing to Update");
+			Notifier.MessageNothingToDo("Nothing to Update");
 		}
 	}
 

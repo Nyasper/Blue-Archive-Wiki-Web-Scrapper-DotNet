@@ -1,11 +1,8 @@
 using System;
-using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 
-using Scanner.CharaList;
 using Scanner.Configuration;
-using Scanner.Model;
 using Scanner.Utils;
 
 namespace Scanner.CharaDetails;
@@ -23,7 +20,7 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Full Name']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Full Name th node not found or has no adjacent td");
-			string fullName = node.InnerText.Trim();
+			string fullName = HtmlEntity.DeEntitize(node.InnerText).Trim();
 
 			if (string.IsNullOrEmpty(fullName))
 			{
@@ -51,7 +48,7 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Age']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Age th node not found or has no adjacent td");
-			var ageString = node.InnerText.Trim();
+			var ageString = HtmlEntity.DeEntitize(node.InnerText).Trim();
 			int age = int.Parse(ageString);
 			return age;
 		}
@@ -59,9 +56,9 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			return null;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetAge()'" + Nl);
+			throw new Exception("error in 'GetAge()'" + Nl, ex);
 		}
 	}
 	public string? GetBirthday()
@@ -70,12 +67,12 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Birthday']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Birthday th node not found or has no adjacent td");
-			var birthday = node.InnerText.Trim();
+			var birthday = HtmlEntity.DeEntitize(node.InnerText).Trim();
 			return birthday == "-" ? null : birthday;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetBirthday()'" + Nl);
+			throw new Exception("error in 'GetBirthday()'" + Nl, ex);
 		}
 	}
 	public int? GetHeight()
@@ -84,7 +81,7 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Height']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Height th node not found or has no adjacent td");
-			var heightString = node.InnerText.Trim();
+			var heightString = HtmlEntity.DeEntitize(node.InnerText).Trim();
 
 			if (!heightString.Contains("cm")) return null;
 			int height = int.Parse(heightString.Split("cm")[0]);
@@ -94,9 +91,9 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			return null;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetHeight()'" + Nl);
+			throw new Exception("error in 'GetHeight()'" + Nl, ex);
 		}
 	}
 	public string GetHobbies()
@@ -105,7 +102,7 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Hobbies']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Hobbies th node not found or has no adjacent td");
-			var hobbies = node.InnerText.Trim();
+			var hobbies = HtmlEntity.DeEntitize(node.InnerText).Trim();
 
 			if (string.IsNullOrEmpty(hobbies))
 			{
@@ -114,9 +111,9 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 
 			return hobbies;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetHobbies()'" + Nl);
+			throw new Exception("error in 'GetHobbies()'" + Nl, ex);
 		}
 	}
 	public string? GetDesigner()
@@ -125,13 +122,13 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Designer']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Designer th node not found or has no adjacent td");
-			var designer = node.InnerText.Trim().Replace(" ", "_");
+			var designer = HtmlEntity.DeEntitize(node.InnerText).Trim().Replace(" ", "_");
 
 			return designer.Contains('-') ? null : designer;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetDesigner()'" + Nl);
+			throw new Exception("error in 'GetDesigner()'" + Nl, ex);
 		}
 	}
 	public string? GetIllustrator()
@@ -140,13 +137,13 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Illustrator']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Illustrator th node not found or has no adjacent td");
-			var illustrator = node.InnerText.Trim().Replace(" ", "_");
+			var illustrator = HtmlEntity.DeEntitize(node.InnerText).Trim().Replace(" ", "_");
 
 			return illustrator;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetIllustrator()'" + Nl);
+			throw new Exception("error in 'GetIllustrator()'" + Nl, ex);
 		}
 	}
 	public string GetVoice()
@@ -155,7 +152,7 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 		{
 			var node = html.DocumentNode.SelectSingleNode("//th[text()='Voice']/following-sibling::td[1]");
 			if (node is null) throw new Exception("Voice th node not found or has no adjacent td");
-			var voice = node.InnerText.Trim().Replace(" ", "_");
+			var voice = HtmlEntity.DeEntitize(node.InnerText).Trim().Replace(" ", "_");
 
 			if (string.IsNullOrEmpty(voice))
 			{
@@ -164,9 +161,9 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 
 			return voice;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetVoice()'" + Nl);
+			throw new Exception("error in 'GetVoice()'" + Nl, ex);
 		}
 	}
 	public string GetPageUrl()
@@ -185,9 +182,9 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 
 			return "https:" + imageProfileUrl;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetImageProfileUrl()'" + Nl);
+			throw new Exception("error in 'GetImageProfileUrl()'" + Nl, ex);
 		}
 	}
 	public async Task<string> GetImageFullUrl()
@@ -212,9 +209,17 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 
 			return "https:" + imageUrlNode;
 		}
-		catch (Exception)
+		catch (HttpRequestException)
 		{
-			throw new Exception("error in 'GetImageFullUrl()'" + Nl);
+			throw;
+		}
+		catch (OperationCanceledException)
+		{
+			throw;
+		}
+		catch (Exception ex)
+		{
+			throw new Exception("error in 'GetImageFullUrl()'" + Nl, ex);
 		}
 	}
 	public string GetAudioUrl()
@@ -233,9 +238,9 @@ public class DetailsGetter(HtmlDocument html, string studentCharaName, IHtmlHand
 
 			return "https:" + audioUrl;
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			throw new Exception("error in 'GetAudioUrl()'" + Nl);
+			throw new Exception("error in 'GetAudioUrl()'" + Nl, ex);
 		}
 	}
 }

@@ -55,5 +55,79 @@ public class StudentContext
 		";
 
 		connection.Execute(createTableSql);
+
+		const string migrateSchoolsSql = @"
+			UPDATE students 
+			SET school = 'red_winter' 
+			WHERE school IN ('red&#95;winter', 'red winter') 
+			   OR (school = 'other' AND charaName IN (
+				'Cherino', 'Cherino_(Hot_Spring)', 'Marina', 'Marina_(Qipao)',
+				'Meru', 'Minori', 'Momiji', 'Nodoka', 'Nodoka_(Hot_Spring)',
+				'Shigure', 'Shigure_(Hot_Spring)', 'Takane', 'Tomoe', 'Tomoe_(Qipao)', 'Yakumo'
+			   ));
+		";
+
+		int rowsMigrated = connection.Execute(migrateSchoolsSql);
+		if (rowsMigrated > 0)
+		{
+			MigrateLocalSchoolFolders();
+		}
+	}
+
+	private static void MigrateLocalSchoolFolders()
+	{
+		try
+		{
+			string mediaPath = Constants.MediaPath;
+			if (!Directory.Exists(mediaPath)) return;
+
+			string redWinterTarget = Path.Join(mediaPath, "red_winter");
+			Directory.CreateDirectory(redWinterTarget);
+
+			string encodedDir = Path.Join(mediaPath, "red&#95;winter");
+			if (Directory.Exists(encodedDir))
+			{
+				foreach (var file in Directory.GetFiles(encodedDir))
+				{
+					File.Move(file, Path.Join(redWinterTarget, Path.GetFileName(file)), overwrite: true);
+				}
+				Directory.Delete(encodedDir, recursive: true);
+			}
+
+			string oldDir = Path.Join(mediaPath, "red Winter");
+			if (Directory.Exists(oldDir))
+			{
+				foreach (var file in Directory.GetFiles(oldDir))
+				{
+					string dest = Path.Join(redWinterTarget, Path.GetFileName(file));
+					if (!File.Exists(dest)) File.Move(file, dest);
+					else File.Delete(file);
+				}
+				Directory.Delete(oldDir, recursive: true);
+			}
+
+			string otherDir = Path.Join(mediaPath, "other");
+			if (Directory.Exists(otherDir))
+			{
+				string[] redWinterStudents =
+				[
+					"Cherino", "Cherino_(Hot_Spring)", "Marina", "Marina_(Qipao)",
+					"Meru", "Minori", "Momiji", "Nodoka", "Nodoka_(Hot_Spring)",
+					"Shigure", "Shigure_(Hot_Spring)", "Takane", "Tomoe", "Tomoe_(Qipao)", "Yakumo"
+				];
+
+				foreach (var student in redWinterStudents)
+				{
+					foreach (var file in Directory.GetFiles(otherDir, $"{student}*"))
+					{
+						File.Move(file, Path.Join(redWinterTarget, Path.GetFileName(file)), overwrite: true);
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine($"Error migrating local school folders: {ex.Message}");
+		}
 	}
 }
