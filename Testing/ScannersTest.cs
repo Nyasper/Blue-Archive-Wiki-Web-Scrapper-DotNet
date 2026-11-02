@@ -9,6 +9,7 @@ using Scanner.Configuration;
 using Scanner.Model;
 using Xunit;
 
+[Trait("Category", "Integration")]
 public sealed class ScannersTest
 {
 	private readonly StudentContext _context;

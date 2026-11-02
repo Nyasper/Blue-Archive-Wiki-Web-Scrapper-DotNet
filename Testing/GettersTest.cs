@@ -8,6 +8,7 @@ using Scanner.CharaDetails;
 using Scanner.Utils;
 using Scanner.Configuration;
 
+[Trait("Category", "Integration")]
 public class GettersTest
 {
 	private static HtmlDocument? _html;
